@@ -37,7 +37,7 @@ contract InitializeStateBridgeMainnet is Script {
 
     constructor() {
         /// @dev Ethereum mainnet crossDomainMessenger deployment address
-        crossDomainMessengerAddress = 0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1;
+        crossDomainMessengerAddress = address(0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1);
     }
 
     function run() public {
