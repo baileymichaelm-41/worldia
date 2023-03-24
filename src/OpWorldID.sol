@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity >=0.8.15;
+pragma solidity ^0.8.15;
 
 import {SemaphoreTreeDepthValidator} from "./utils/SemaphoreTreeDepthValidator.sol";
-import {SemaphoreVerifier} from "semaphore/packages/contracts/contracts/base/SemaphoreVerifier.sol";
-import {CrossDomainOwnable3} from "@eth-optimism/contracts-bedrock/contracts/L2/CrossDomainOwnable3.sol";
+import {SemaphoreVerifier} from "semaphore/base/SemaphoreVerifier.sol";
+import {CrossDomainOwnable3} from
+    "@eth-optimism/contracts-bedrock/contracts/L2/CrossDomainOwnable3.sol";
 
 /// @title OpWorldID
 /// @author Worldcoin
@@ -38,14 +39,12 @@ contract OpWorldID is CrossDomainOwnable3 {
     error NonExistentRoot();
 
     /// @notice Initializes the contract with a pre-existing root and timestamp.
-    /// @param preRoot The root of the merkle tree before the contract was deployed.
-    /// @param preRootTimestamp The timestamp at which the pre-existing root was submitted.
-    constructor(uint8 _treeDepth, uint256 preRoot, uint128 preRootTimestamp) {
+    /// @param _treeDepth The depth of the WorldID Semaphore merkle tree.
+    constructor(uint8 _treeDepth) {
         if (!SemaphoreTreeDepthValidator.validate(_treeDepth)) {
             revert UnsupportedTreeDepth(_treeDepth);
         }
 
-        rootHistory[preRoot] = preRootTimestamp;
         treeDepth = _treeDepth;
     }
 
@@ -105,12 +104,7 @@ contract OpWorldID is CrossDomainOwnable3 {
     /// @notice Gets the Semaphore tree depth the contract was initialized with.
     ///
     /// @return initializedTreeDepth Tree depth.
-    function getTreeDepth()
-        public
-        view
-        virtual
-        returns (uint8 initializedTreeDepth)
-    {
+    function getTreeDepth() public view virtual returns (uint8 initializedTreeDepth) {
         return treeDepth;
     }
 }
