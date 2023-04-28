@@ -3,9 +3,6 @@ pragma solidity ^0.8.15;
 
 /// @title Interface for the OpWorldID contract
 /// @author Worldcoin
-/// @notice Interface for the CrossDomainOwnable contract for the Optimism L2
-/// @dev Adds functionality to the StateBridge to transfer ownership
-/// of OpWorldID to another contract on L1 or to a local Optimism EOA
 /// @custom:usage abi.encodeCall(IOpWorldID.receiveRoot, (_newRoot, _supersedeTimestamp));
 interface IOpWorldID {
     ////////////////////////////////////////////////////////////////////////////////
