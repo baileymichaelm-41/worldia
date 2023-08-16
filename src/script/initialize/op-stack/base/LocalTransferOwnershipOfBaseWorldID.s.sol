@@ -2,21 +2,17 @@
 pragma solidity ^0.8.15;
 
 import {Script} from "forge-std/Script.sol";
-import {OpWorldID} from "src/OpWorldID.sol";
-import {ICrossDomainMessenger} from
-    "@eth-optimism/contracts/libraries/bridge/ICrossDomainMessenger.sol";
 import {ICrossDomainOwnable3} from "src/interfaces/ICrossDomainOwnable3.sol";
 import {OpStateBridge} from "src/OpStateBridge.sol";
 
-/// @title Ownership Transfer of OpWorldID script for testnet
-/// @notice forge script for transferring ownership of OpWorldID to a local (Optimism Goerli)
-/// or cross-chain (Ethereum Goerli) EOA or contract
+/// @title Ownership Transfer of OpWorldID on Base
+/// @notice forge script for transferring ownership of OpWorldID to a local (Base / Base Goerli)
+/// or cross-chain (Ethereum / Ethereum goerli) EOA or contract
 /// @author Worldcoin
 /// @dev Can be executed by running `make mock`, `make local-mock`, `make deploy` or `make deploy-testnet`.
-contract LocalTransferOwnershipOfOpWorldIDGoerli is Script {
+contract LocalTransferOwnershipOfBaseWorldID is Script {
     uint256 public privateKey;
 
-    OpWorldID public baseWorldID;
     address public baseWorldIDAddress;
 
     address public newOwner;
@@ -37,25 +33,25 @@ contract LocalTransferOwnershipOfOpWorldIDGoerli is Script {
 
         privateKey = abi.decode(vm.parseJson(json, ".privateKey"), (uint256));
         baseWorldIDAddress = abi.decode(vm.parseJson(json, ".baseWorldIDAddress"), (address));
-        newOwner = abi.decode(vm.parseJson(json, ".newOwner"), (address));
+        newOwner = abi.decode(vm.parseJson(json, ".baseStateBridgeAddress"), (address));
     }
 
-    constructor() {
-        ///////////////////////////////////////////////////////////////////
-        ///                            GOERLI                           ///
-        ///////////////////////////////////////////////////////////////////
-        baseWorldID = OpWorldID(baseWorldIDAddress);
-    }
+    constructor() {}
 
     function run() public {
         /// @notice cross domain ownership flag
         /// false = cross domain (address on Ethereum)
-        /// true = local (address on OpStack chain)
+        /// true = local (address on Optimism)
         isLocal = false;
 
         vm.startBroadcast(privateKey);
 
-        baseWorldID.transferOwnership(newOwner, isLocal);
+        bytes memory call =
+            abi.encodeCall(ICrossDomainOwnable3.transferOwnership, (newOwner, isLocal));
+
+        (bool ok,) = baseWorldIDAddress.call(call);
+
+        require(ok, "call failed");
 
         vm.stopBroadcast();
     }

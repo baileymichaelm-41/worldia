@@ -7,7 +7,7 @@ import {OpStateBridge} from "src/OpStateBridge.sol";
 /// @title Base State Bridge Gas Limit setter
 /// @notice forge script to set the correct gas limits for crossDomainMessenger calls to Base for the StateBridge
 /// @author Worldcoin
-/// @dev Can be executed by running `make set-op-gas-limit`
+/// @dev Can be executed by running `make set-base-gas-limit`
 contract SetOpGasLimitBase is Script {
     address public baseStateBridgeAddress;
 
